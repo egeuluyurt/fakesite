@@ -133,29 +133,6 @@ em { font-style: italic; color: var(--green-2); }
 .value h4 { margin: 8px 0 4px; }
 .value p { font-size: 0.9rem; margin: 0; }
 
-/* Products */
-.filter { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
-.chip {
-  border: 1.5px solid var(--green); background: transparent; color: var(--green);
-  padding: 8px 18px; border-radius: 999px; font: inherit; font-weight: 500; cursor: pointer;
-  transition: .2s;
-}
-.chip:hover, .chip.active { background: var(--green); color: #fff; }
-.product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-.product {
-  background: #fff; border-radius: var(--radius); overflow: hidden;
-  box-shadow: var(--shadow); transition: transform .25s, opacity .25s;
-}
-.product:hover { transform: translateY(-6px); }
-.product.hidden { display: none; }
-.product-img {
-  height: 160px; display: grid; place-items: center; font-size: 3.6rem;
-  background: linear-gradient(135deg, var(--c1), var(--c2));
-}
-.product-body { padding: 20px 22px 24px; }
-.product-body p { color: var(--muted); font-size: 0.92rem; }
-.origin { font-size: 0.8rem; font-weight: 600; color: var(--green-2); display: block; margin-bottom: 6px; }
-
 /* Steps */
 .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; counter-reset: none; }
 .steps li { position: relative; padding: 30px 26px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
@@ -323,34 +300,20 @@ main, .site-footer { position: relative; z-index: 1; }
 
 /* Staggered reveal variants */
 .reveal { transition: opacity .8s cubic-bezier(.2,.9,.25,1), transform .8s cubic-bezier(.2,.9,.25,1); transition-delay: var(--d, 0s); }
-.product.reveal { transform: translateY(40px) scale(.95); }
+.stock-card.reveal { transform: translateY(40px) scale(.95); }
 .steps li.reveal { transform: translateY(40px); }
 .partner-card.reveal:nth-child(1) { transform: translateX(-50px); }
 .partner-card.reveal:nth-child(2) { transform: translateX(50px); }
 .reveal.visible,
-.product.reveal.visible,
+.stock-card.reveal.visible,
 .steps li.reveal.visible,
 .partner-card.reveal.visible:nth-child(n) { transform: none; }
 .steps li.reveal.visible:hover { transform: translateY(-8px); }
 .partner-card.reveal.visible:nth-child(n):hover { transform: translateY(-6px); }
 
 /* 3D tilt cards */
-.product, .value, .steps li { transform-style: preserve-3d; will-change: transform; }
+.value, .steps li { transform-style: preserve-3d; will-change: transform; }
 .tilt { transition: transform .15s ease-out, box-shadow .3s !important; }
-.product .product-img { position: relative; overflow: hidden; }
-.product .product-img::after {
-  content: ""; position: absolute; inset: 0;
-  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.45), transparent 50%);
-  opacity: 0; transition: opacity .3s;
-}
-.product:hover .product-img::after { opacity: 1; }
-.product .product-img { transition: font-size .4s cubic-bezier(.34,1.56,.64,1); }
-.product:hover .product-img { font-size: 4.4rem; }
-.product:hover .product-img { animation: wiggle .6s ease; }
-@keyframes wiggle { 30% { transform: rotate(-3deg); } 60% { transform: rotate(3deg); } }
-.product.hidden { display: none; }
-.product.pop { animation: popCard .5s cubic-bezier(.34,1.56,.64,1); }
-@keyframes popCard { from { opacity: 0; transform: scale(.85) translateY(20px); } }
 
 /* Steps: line that draws itself */
 .steps { position: relative; }
@@ -485,7 +448,6 @@ main, .site-footer { position: relative; z-index: 1; }
 
 /* Responsive */
 @media (max-width: 1000px) {
-  .product-grid { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 30px; }
 }
@@ -506,7 +468,7 @@ main, .site-footer { position: relative; z-index: 1; }
 }
 @media (max-width: 560px) {
   .section { padding: 70px 0; }
-  .product-grid, .steps, .values, .field-row { grid-template-columns: 1fr; }
+  .steps, .values, .field-row { grid-template-columns: 1fr; }
   .partner-card { padding: 30px; }
   .contact-form { padding: 24px; }
 }

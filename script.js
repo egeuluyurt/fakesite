@@ -66,28 +66,6 @@ const onScroll = () => {
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-// ---------- Product filter with pop-in animation ----------
-const chips = document.querySelectorAll('.chip');
-const products = document.querySelectorAll('.product');
-chips.forEach(chip => {
-  chip.addEventListener('click', () => {
-    chips.forEach(c => c.classList.remove('active'));
-    chip.classList.add('active');
-    const f = chip.dataset.filter;
-    let n = 0;
-    products.forEach(p => {
-      const show = f === 'all' || p.dataset.cat.split(' ').includes(f);
-      p.classList.toggle('hidden', !show);
-      p.classList.remove('pop');
-      if (show) {
-        void p.offsetWidth; // restart animation
-        p.style.animationDelay = `${n++ * 60}ms`;
-        p.classList.add('pop');
-      }
-    });
-  });
-});
-
 // Stocks: retail / foodservice pack toggle
 const fmtToggle = document.querySelector('.format-toggle');
 fmtToggle.querySelectorAll('button').forEach(btn =>
@@ -129,10 +107,10 @@ const runCounter = el => {
 };
 
 // ---------- Staggered reveal on scroll ----------
-const revealTargets = document.querySelectorAll('.section-head, .stocks-head, .about-grid, .value, .product, .stock-card, .stock-perks > div, .steps li, .partner-card, .contact-grid');
+const revealTargets = document.querySelectorAll('.section-head, .stocks-head, .about-grid, .value, .stock-card, .stock-perks > div, .steps li, .partner-card, .contact-grid');
 revealTargets.forEach(el => {
   el.classList.add('reveal');
-  const siblings = [...el.parentElement.children].filter(c => c.matches('.value, .product, .stock-card, .stock-perks > div, .steps li, .partner-card'));
+  const siblings = [...el.parentElement.children].filter(c => c.matches('.value, .stock-card, .stock-perks > div, .steps li, .partner-card'));
   const idx = siblings.indexOf(el);
   if (idx > 0) el.style.setProperty('--d', `${(idx % 4) * 0.12}s`);
 });
@@ -180,7 +158,7 @@ if (finePointer && !reduceMotion) {
   hero.addEventListener('mouseleave', () => layers.forEach(l => (l.style.translate = '0 0')));
 
   // 3D tilt cards
-  document.querySelectorAll('.product, .value, .stock-card').forEach(card => {
+  document.querySelectorAll('.value, .stock-card').forEach(card => {
     card.addEventListener('mousemove', e => {
       const r = card.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width;
