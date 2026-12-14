@@ -88,6 +88,23 @@ chips.forEach(chip => {
   });
 });
 
+// Stocks: retail / foodservice pack toggle
+const fmtToggle = document.querySelector('.format-toggle');
+fmtToggle.querySelectorAll('button').forEach(btn =>
+  btn.addEventListener('click', () => {
+    const fmt = btn.dataset.format;
+    fmtToggle.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+    fmtToggle.classList.toggle('food', fmt === 'food');
+    document.querySelectorAll('.pack').forEach((el, i) => {
+      el.classList.add('swap');
+      setTimeout(() => {
+        el.textContent = el.dataset[fmt];
+        el.classList.remove('swap');
+      }, 220 + i * 40);
+    });
+  })
+);
+
 // Partner buttons preselect the contact form type
 document.querySelectorAll('[data-subject]').forEach(btn =>
   btn.addEventListener('click', () => {
@@ -112,10 +129,10 @@ const runCounter = el => {
 };
 
 // ---------- Staggered reveal on scroll ----------
-const revealTargets = document.querySelectorAll('.section-head, .about-grid, .value, .product, .steps li, .partner-card, .contact-grid');
+const revealTargets = document.querySelectorAll('.section-head, .stocks-head, .about-grid, .value, .product, .stock-card, .stock-perks > div, .steps li, .partner-card, .contact-grid');
 revealTargets.forEach(el => {
   el.classList.add('reveal');
-  const siblings = [...el.parentElement.children].filter(c => c.matches('.value, .product, .steps li, .partner-card'));
+  const siblings = [...el.parentElement.children].filter(c => c.matches('.value, .product, .stock-card, .stock-perks > div, .steps li, .partner-card'));
   const idx = siblings.indexOf(el);
   if (idx > 0) el.style.setProperty('--d', `${(idx % 4) * 0.12}s`);
 });
@@ -163,7 +180,7 @@ if (finePointer && !reduceMotion) {
   hero.addEventListener('mouseleave', () => layers.forEach(l => (l.style.translate = '0 0')));
 
   // 3D tilt cards
-  document.querySelectorAll('.product, .value').forEach(card => {
+  document.querySelectorAll('.product, .value, .stock-card').forEach(card => {
     card.addEventListener('mousemove', e => {
       const r = card.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width;
